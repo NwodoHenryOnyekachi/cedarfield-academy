@@ -1,0 +1,163 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap");
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: "DM Sans", sans-serif;
+    background: #f7f4ec;
+  }
+
+  ::selection {
+    background: #e9b949;
+    color: #173a2d;
+  }
+}
+
+@theme {
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "DM Sans", sans-serif;
+}
+
+@layer components {
+  .nav-link {
+    position: relative;
+    padding-block: 0.4rem;
+    color: rgba(255, 255, 255, 0.82);
+    transition: color 180ms ease;
+  }
+
+  .nav-link:hover {
+    color: white;
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    content: "";
+    background: #e9b949;
+    transform: scaleX(0);
+    transition: transform 180ms ease;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: clamp(2.75rem, 5vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .section-title em {
+    font-weight: 400;
+    color: #9a7650;
+  }
+
+  .footer-title {
+    margin-bottom: 1.25rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #e9b949;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .footer-links a {
+    transition: color 180ms ease;
+  }
+
+  .footer-links a:hover {
+    color: white;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0.35;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Motion ---------- */
+body { overflow-x: clip; }
+
+[data-anim] {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: opacity .85s cubic-bezier(.22, 1, .36, 1), transform .85s cubic-bezier(.22, 1, .36, 1),
+    background-color .3s ease, color .3s ease;
+}
+[data-anim="left"] { transform: translateX(-64px); }
+[data-anim="right"] { transform: translateX(64px); }
+[data-anim="up"] { transform: translateY(44px); }
+[data-anim="down"] { transform: translateY(-44px); }
+[data-anim="zoom"] { transform: scale(.93); }
+[data-anim].is-visible { opacity: 1; transform: none; }
+[data-delay="1"] { transition-delay: 90ms, 90ms, 0s, 0s; }
+[data-delay="2"] { transition-delay: 180ms, 180ms, 0s, 0s; }
+[data-delay="3"] { transition-delay: 270ms, 270ms, 0s, 0s; }
+[data-delay="4"] { transition-delay: 360ms, 360ms, 0s, 0s; }
+@media (max-width: 640px) {
+  [data-anim="left"] { transform: translateX(-32px); }
+  [data-anim="right"] { transform: translateX(32px); }
+}
+
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+@keyframes slide-in-left { from { opacity: 0; transform: translateX(-48px); } to { opacity: 1; transform: none; } }
+@keyframes hero-zoom { from { transform: scale(1.1); } to { transform: scale(1); } }
+.slide-in-right { animation: slide-in-right .55s cubic-bezier(.22, 1, .36, 1) both; }
+.slide-in-left { animation: slide-in-left .55s cubic-bezier(.22, 1, .36, 1) both; }
+.hero-zoom { animation: hero-zoom 2.2s cubic-bezier(.22, 1, .36, 1) both; }
+.page-enter { animation: slide-in-right .6s cubic-bezier(.22, 1, .36, 1) both; }
+
+/* Mobile menu slides in and out */
+.mobile-menu {
+  opacity: 0; visibility: hidden; transform: translateX(64px);
+  transition: opacity .35s ease, transform .4s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .4s;
+}
+.mobile-menu.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+@keyframes modal-in { from { opacity: 0; transform: translateY(48px) scale(.98); } to { opacity: 1; transform: none; } }
+.modal-in { animation: modal-in .45s cubic-bezier(.22, 1, .36, 1) both; }
